@@ -6,11 +6,7 @@ class Login {
         this.button = page.getByRole('button', { name: 'Login' });
     }
 async goto() {
-    await this.page.goto('https://qa.mysalesorders.com/en-US/login', {
-        waitUntil: 'domcontentloaded',
-        timeout: 30000
-    });
-
+    await this.page.goto('https://qa.mysalesorders.com/en-US/login');
     await this.email.waitFor({ state: 'visible', timeout: 30000 });
 }
 

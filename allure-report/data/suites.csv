@@ -1,0 +1,4 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","20842","Login test","chromium","2026-12-01","passed","2026-12-01","","Login.spec.js","",""
+"","28845","Registration","chromium","2026-12-01","passed","2026-12-01","","Registration.spec.js","",""
+"","47213","Basic Flow","chromium","2026-12-01","passed","2026-12-01","","BasicFlow.spec.js","",""
