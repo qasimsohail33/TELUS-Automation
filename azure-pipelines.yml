@@ -1,7 +1,7 @@
 
 # Trigger pipeline when code is pushed to main
 trigger:
-- main
+- master
 
 # Azure hosted machine
 pool:
@@ -23,5 +23,14 @@ steps:
   displayName: 'Install Playwright browsers'
 
 # Step 4: Execute Playwright tests
-- script: npx playwright test
+- script: npm run newitem
   displayName: 'Run Playwright tests'
+
+- script: npm run login
+  displayName: 'Run Playwright tests'
+
+- script: npm run newuser
+  displayName: 'Run Playwright tests'
+- script: npm run concepts
+  displayName: 'Run Playwright tests'
+  
