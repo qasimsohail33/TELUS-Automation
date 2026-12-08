@@ -17,7 +17,7 @@ class Dashboard {
     }
 
     async isloaded() {
-        await this.accessNowButton.waitFor({ state: 'visible', timeout: 50000 });
+        // await this.accessNowButton.waitFor({ state: 'visible', timeout: 30000 });
         await expect(this.accessNowButton).toBeVisible();
         return await this.accessNowButton.isVisible();
     }
