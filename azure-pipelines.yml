@@ -33,4 +33,12 @@ steps:
   displayName: 'Run Playwright tests'
 - script: npm run concepts
   displayName: 'Run Playwright tests'
-  
+
+- task: PublishPipelineArtifact@1
+  displayName: 'Publish Playwright test results'
+  condition: succeededOrFailed()
+  inputs:
+    targetPath: 'test-results'
+    artifact: 'playwright-test-results'
+    publishLocation: 'pipeline'
+
