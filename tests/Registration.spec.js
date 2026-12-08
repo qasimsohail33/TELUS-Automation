@@ -26,7 +26,5 @@ test('Registration', async ({ page }) => {
     )
 
     // await newuser.handleRecaptcha(page);
-
-
  await page.pause();
 });
