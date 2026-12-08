@@ -14,6 +14,7 @@ async goto() {
         await this.email.fill(email);
         await this.password.fill(password);
         await this.button.click();
+        console.log("User logged in successfully");
     }
 }
 
