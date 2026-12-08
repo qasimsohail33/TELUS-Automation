@@ -18,7 +18,14 @@ jobs:
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
     - name: Run Playwright tests
-      run: npx playwright test
+      run: npm run newitem
+    - name: Run Playwright tests
+      run: npm run login
+    - name: Run Playwright tests
+      run: npm run newuser
+    - name: Run Playwright tests
+      run: npm run concepts
+
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
