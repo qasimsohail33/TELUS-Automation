@@ -4,10 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "newuser": "npx playwright test Registration.spec.js --headed",
-    "login": "npx playwright test Login.spec.js --headed",
-    "newitem": "npx playwright test NewItem.spec.js --headed --config=playwright.config.custom.js",
-    "concepts": "npx playwright test concepts.spec.js --headed --workers=1"
+    "newuser": "npx playwright test Registration.spec.js ",
+    "login": "npx playwright test Login.spec.js ",
+    "newitem": "npx playwright test NewItem.spec.js --config=playwright.config.custom.js",
+    "concepts": "npx playwright test concepts.spec.js --workers=1"
   },
   "keywords": [],
   "author": "",
