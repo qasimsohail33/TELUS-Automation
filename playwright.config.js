@@ -13,7 +13,10 @@ module.exports = defineConfig({
 
     retries: 0,
 
-    reporter: 'html',
+    reporter: [
+    ['list'],
+    ['allure-playwright']
+],
 
     use: {
         trace: 'on',
