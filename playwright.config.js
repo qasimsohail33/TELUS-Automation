@@ -15,7 +15,9 @@ module.exports = defineConfig({
 
     reporter: [
     ['list'],
-    ['allure-playwright']
+    ['allure-playwright'],
+    ['junit', { outputFile: 'test-results/junit.xml' }]
+
 ],
 
     use: {

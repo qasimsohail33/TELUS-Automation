@@ -69,3 +69,14 @@ steps:
     artifact: 'playwright-test-results'
     publishLocation: 'pipeline'
 
+    # Publish JUnit test results to Azure DevOps
+- task: PublishTestResults@2
+  displayName: 'Publish JUnit Test Results'
+  condition: succeededOrFailed()
+  inputs:
+    testResultsFormat: 'JUnit'
+    testResultsFiles: 'test-results/junit.xml'
+    mergeTestResults: true
+    failTaskOnFailedTests: true
+    testRunTitle: 'Playwright Automation Results'
+
