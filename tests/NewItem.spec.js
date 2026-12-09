@@ -8,10 +8,10 @@ require('dotenv').config();
 test('Adding a new Item', async ({ page }) => {
     // creating class variables 
     const login = new Login(page);
+    const dashboard = new Dashboard(page);
     await login.goto();
     await login.loginuser(`${process.env.USER_EMAIL}`, `${process.env.USER_PASSWORD}`);
     
-    const dashboard = new Dashboard(page);
     const check = await dashboard.isloaded();
     console.log("Dashboard is loaded", check);
     //assuming user is logged in 

@@ -6,6 +6,8 @@ trigger:
 # Azure hosted machine
 pool:
   vmImage: ubuntu-latest
+variables:
+- group: Playwright-Variables
 
 steps:
 # Step 1: Install Node.js
@@ -23,16 +25,29 @@ steps:
   displayName: 'Install Playwright browsers'
 
 # Step 4: Execute Playwright tests
-- script: npm run newitem
+- script: npx playwright test
   displayName: 'Run Playwright tests'
+  env:
+    USER_EMAIL: $(USER_EMAIL)
+    USER_PASSWORD: $(USER_PASSWORD)
 
-- script: npm run login
-  displayName: 'Run Playwright tests'
+# - script: npm run login
+#   displayName: 'Run Playwright tests'
+#   env:
+#     USER_EMAIL: $(USER_EMAIL)
+#     USER_PASSWORD: $(USER_PASSWORD)
 
-- script: npm run newuser
-  displayName: 'Run Playwright tests'
-- script: npm run concepts
-  displayName: 'Run Playwright tests'
+# - script: npm run newuser
+#   displayName: 'Run Playwright tests'
+#   env:
+#     USER_EMAIL: $(USER_EMAIL)
+#     USER_PASSWORD: $(USER_PASSWORD)
+
+# - script: npm run concepts
+#   displayName: 'Run Playwright tests'
+#   env:
+#     USER_EMAIL: $(USER_EMAIL)
+#     USER_PASSWORD: $(USER_PASSWORD)
 
 - task: PublishPipelineArtifact@1
   displayName: 'Publish Playwright test results'
