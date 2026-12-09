@@ -61,7 +61,7 @@ steps:
 #     USER_EMAIL: $(USER_EMAIL)
 #     USER_PASSWORD: $(USER_PASSWORD)
 
-- task: PublishPipelineArtifact@2
+- task: PublishPipelineArtifact@1
   displayName: 'Publish Playwright test results'
   condition: succeededOrFailed()
   inputs:
