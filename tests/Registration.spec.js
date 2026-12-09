@@ -3,7 +3,7 @@ const { test } = require('@playwright/test');
 const NewUser = require('../pages/newuser');
 
 // require('dotenv').config();
-//COmment
+//COmment2
 
 test('Registration', async ({ page }) => {
 
