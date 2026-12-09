@@ -41,7 +41,7 @@ steps:
   inputs:
     targetPath: 'allure-report'
     artifact: 'Allure-Report'
-    publishLocation: 'pipeline'S
+    publishLocation: 'pipeline'
 
 # - script: npm run login
 #   displayName: 'Run Playwright tests'
@@ -61,7 +61,7 @@ steps:
 #     USER_EMAIL: $(USER_EMAIL)
 #     USER_PASSWORD: $(USER_PASSWORD)
 
-- task: PublishPipelineArtifact@1
+- task: PublishPipelineArtifact@2
   displayName: 'Publish Playwright test results'
   condition: succeededOrFailed()
   inputs:
