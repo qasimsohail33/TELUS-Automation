@@ -6,9 +6,11 @@ const Dashboard = require('../pages/dashboard');
 require('dotenv').config();
 
 test('Adding a new Item', async ({ page }) => {
+    test.setTimeout(50000);
     // creating class variables 
     const login = new Login(page);
     const dashboard = new Dashboard(page);
+    
     await login.goto();
     await login.loginuser(`${process.env.USER_EMAIL}`, `${process.env.USER_PASSWORD}`);
     

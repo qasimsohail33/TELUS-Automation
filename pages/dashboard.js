@@ -125,9 +125,18 @@ class Dashboard {
     async completeFourthStep() {
         const page = this.page;
         await page.getByRole('textbox').first().click();
-        await page.getByRole('option', { name: 'Choose Tuesday, December 15th,' }).click();
+        // await page.pause();
+        
+       const availableDates = page.getByRole('option').and(page.locator('[aria-disabled="false"]')
+);
+
+        await availableDates.first().click();
+
         await page.getByRole('textbox').nth(1).click();
-        await page.getByRole('option', { name: 'Choose Thursday, December 17th,' }).click();
+        
+        await availableDates.nth(2).click();
+
+        // await page.getByRole('option', { name: 'Choose Thursday, December 17th,' }).click();
         await page.locator('#customerHoursOfAvailabilityVulcan').fill('9');
         await page.getByRole('radio', { name: 'Morning 8:00AM - 12:00PM' }).click();
         await page.getByRole('button', { name: 'Continue', exact: true }).click();

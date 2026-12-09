@@ -12,7 +12,7 @@ test('Basic Flow', async ({ page }) => {
   await expect(page.getByRole('img', { name: 'audio-loading' })).toBeHidden();
   await expect(page.getByText('Application Dashboard')).toBeVisible();
 
-  // await expect(page.locator('#root')).toContainText('Access Now');
+  await expect(page.locator('#root')).toContainText('Access Now');
   await page.getByRole('button', { name: 'Access Now' }).first().click();
 
   await page.getByRole('radio', { name: 'Yes' }).click();
