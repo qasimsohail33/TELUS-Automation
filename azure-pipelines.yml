@@ -15,6 +15,14 @@ steps:
   inputs:
     versionSpec: '24.x'
   displayName: 'Install Node.js'
+  # Cache npm dependencies
+- task: Cache@2
+  inputs:
+    key: 'npm | "$(Agent.OS)" | package-lock.json'
+    restoreKeys: |
+      npm | "$(Agent.OS)"
+    path: $(npm_config_cache)
+  displayName: 'Cache npm dependencies'
 
 # Step 2: Install project dependencies
 - script: npm ci
