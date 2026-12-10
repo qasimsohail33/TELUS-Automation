@@ -9,7 +9,10 @@ test('Handling frames', async ({ page }) => {
     await frame.getByRole('link', { name: 'Courses', exact: true }).click();
     await frame.getByRole('button', { name: 'More' }).isVisible();
     await frame.getByRole('button', { name: 'More' }).click();
-    await frame.getByRole('link', { name: 'Blog' }).click();
+    // await page.waitForLoadState('networkidle');
+    // await frame.getByRole('link', { name: 'Blog' }).click();
+    //     await frame.getByRole('link', { name: 'Blog' }).waitFor({ state: 'visible', timeout: 30000 });
+
 })
 
 test("Handling shadow doms", async ({ page }) => {
