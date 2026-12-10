@@ -1,19 +1,21 @@
-const test = require("@playwright/test");
-//imporing class
-const Login = require('../pages/login');
+// const test = require("@playwright/test");
+const { test } = require('./fixtures/loginfixture.js');
+//importing class
 const Dashboard = require('../pages/dashboard');
 //import for process.env values
 require('dotenv').config();
 
-test('Adding a new Item', async ({ page }) => {
+test('Adding a new Item', async ({ loggedinPage }) => {
     test.setTimeout(50000);
+
     // creating class variables 
-    const login = new Login(page);
+    // const login = new Login(page);
+    
+    // await login.goto();
+    // await login.loginuser(`${process.env.USER_EMAIL}`, `${process.env.USER_PASSWORD}`);
+    const page = loggedinPage;
     const dashboard = new Dashboard(page);
-    
-    await login.goto();
-    await login.loginuser(`${process.env.USER_EMAIL}`, `${process.env.USER_PASSWORD}`);
-    
+
     const check = await dashboard.isloaded();
     console.log("Dashboard is loaded", check);
     //assuming user is logged in 
