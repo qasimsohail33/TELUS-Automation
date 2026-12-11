@@ -144,8 +144,7 @@ class Dashboard {
         // await this.page.pause();
         await expect(this.page.getByRole('button', { name: 'Order Summary' })).toBeVisible();
         await this.page.getByRole('button', { name: 'Submit' }).click();
-        // await this.page.pause();
-        expect(await this.page.getByRole('button', { name: 'New Order' })).toBeVisible({ timeout: 100000 });
+        await this.page.pause();
 
     };
 }

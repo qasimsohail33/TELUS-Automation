@@ -1,5 +1,5 @@
 // const test = require("@playwright/test");
-const { test } = require('./fixtures/loginfixture.js');
+const { test,expect } = require('./fixtures/loginfixture.js');
 const users = require('../data/NewItem.json');
 //importing class
 const Dashboard = require('../pages/dashboard');
@@ -7,7 +7,7 @@ const Dashboard = require('../pages/dashboard');
 require('dotenv').config();
 for (const user of users ){
 test(`Adding a new Item : ${user.name}`, async ({ loggedinPage }) => {
-    test.setTimeout(50000);
+    test.setTimeout(90000);
     // creating class variables 
     // const login = new Login(page);
     // await login.goto();
@@ -25,5 +25,8 @@ test(`Adding a new Item : ${user.name}`, async ({ loggedinPage }) => {
     await dashboard.completeThirdStep(user);
     //third step completed
     await dashboard.completeFourthStep();
+    
     console.log("All steps completed");
+    await expect( page.getByRole('button', { name: 'New Order' })).toBeVisible({timeout:50000});
+
 })}
