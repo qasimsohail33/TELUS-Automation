@@ -1,0 +1,27 @@
+
+[
+  {
+    "name": "Alberta address 1",
+    "streetNumber": "123",
+    "streetName": "random street",
+    "unitNumber": "123",
+    "unitType": "Basement",
+    "city": "Lahore",
+    "province": "Alberta",
+    "postalCode": "R5G 0A1"
+  },
+  {
+    "name": "Alberta address 2",
+    "streetNumber": "456",
+    "streetName": "Example Street",
+    "unitNumber": "5",
+    "unitType": "Basement",
+    "city": "Lahore",
+    "province": "Alberta",
+    "postalCode": "R5G 0A1",
+    "firstName": "Qasim",
+    "lastName": "Sohail",
+    "businessName": "QA Test Business 2",
+    "phone": "090078601"
+  }
+]
